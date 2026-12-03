@@ -15,5 +15,4 @@ public interface Jogo {
         Random random = new Random();
         return random.nextInt(limite);
     }
-}{
 }
