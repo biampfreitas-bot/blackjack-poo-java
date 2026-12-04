@@ -13,24 +13,33 @@ public final class Calculista extends Jogador {
         System.out.println("   Regra modificada: Pode espiar a próxima carta antes de decidir se compra ou para.");
     }
 
-    @Override
+   @Override
     public void modificaRegra(Baralho baralho, Scanner scanner) {
-        if (usouHabilidade) {
-            System.out.println("Ada já usou sua leitura de cartas nesta rodada!");
-            return;
-        }
-        this.usouHabilidade = true;
-        Carta proxima = baralho.espiarProxima();
-        System.out.println("Cálculo perfeito! A próxima carta é: " + proxima);
-        System.out.print("Deseja comprá-la agora? (1 - Sim / 2 - Não, quero parar): ");
-        int escolha = scanner.nextInt();
 
-        if (escolha == 1) {
-            mao.add(baralho.comprarDoTopo());
-            System.out.println(nomeJogador + " comprou a carta espiada!");
-        } else {
-            this.parou = true;
-            System.out.println(nomeJogador + " decidiu parar.");
-        }
+    if (usouHabilidade) {
+        System.out.println("Ada já usou sua leitura de cartas nesta rodada!");
+        return;
     }
+
+    usouHabilidade = true;
+
+    Carta proxima = baralho.espiarProxima();
+
+    System.out.println("Cálculo perfeito! A próxima carta é: " + proxima);
+
+    System.out.print("Deseja comprá-la agora? (1 - Sim / 2 - Não): ");
+
+    int escolha = Jogador.lerInt(scanner);
+
+    if (escolha == 1) {
+        receberCarta(baralho.comprarDoTopo());
+
+        System.out.println(nomeJogador + " comprou a carta espiada!");
+
+    } else {
+        setParou(true);
+
+        System.out.println(nomeJogador + " decidiu parar.");
+    }
+}
 }
