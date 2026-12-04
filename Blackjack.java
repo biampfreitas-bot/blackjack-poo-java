@@ -102,8 +102,8 @@ public class Blackjack implements Jogo {
                 + " ultrapassou 21 pontos!");
 
         // O jogador perde a rodada, mas o adversário ainda joga.
-        jogador.parou = true;
-
+        jogador.setParou(true);
+        
     } else if (jogador.verificarVitoriaPorVolume()) {
         System.out.println("VITÓRIA POR VOLUME! "
                 + jogador.getNomeJogador()
@@ -127,20 +127,27 @@ public class Blackjack implements Jogo {
 
         int pts1 = j1.calcularPontos();
         int pts2 = j2.calcularPontos();
+
         Jogador vencedorRodada = null;
+
         if (pts1 > 21 && pts2 > 21) {
             vencedorRodada = null;
+
         } else if (pts1 > 21) {
             vencedorRodada = j2;
+
         } else if (pts2 > 21) {
             vencedorRodada = j1;
-        }
+
         } else if (j1.verificarVitoriaPorVolume() && !j2.verificarVitoriaPorVolume()) {
             vencedorRodada = j1;
+
         } else if (j2.verificarVitoriaPorVolume() && !j1.verificarVitoriaPorVolume()) {
             vencedorRodada = j2;
+
         } else if (pts1 > pts2) {
             vencedorRodada = j1;
+
         } else if (pts2 > pts1) {
             vencedorRodada = j2;
         }
