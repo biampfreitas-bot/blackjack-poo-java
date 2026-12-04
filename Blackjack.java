@@ -30,14 +30,14 @@ public class Blackjack implements Jogo {
         System.out.println("- Regra Extra 3 (Aposta no Escuro): oculte sua 2ª carta; se vencer, ganha 2 vitórias!");
         System.out.println("- Quem alcançar " + VITORIAS_PARA_GANHAR + " vitórias vence a partida!\n");
 
-        // Apresenta os 3 personagens usando contarHistoria()
+        //3 personagens usando contarHistoria()
         System.out.println("--- PERSONAGENS DISPONÍVEIS ---");
         new Ilusionista().contarHistoria();
         new Calculista().contarHistoria();
         new Sortudo().contarHistoria();
         System.out.println("-------------------------------\n");
 
-        // Cadastro e escolha de personagens exclusivos para 2 jogadores
+        // cadastro e escolha de personagens p 2 jgdrs
         for (int i = 1; i <= 2; i++) {
             System.out.print("Digite o nome do Jogador " + i + " (sem espaços): ");
             String nome = scanner.next();
@@ -58,7 +58,7 @@ public class Blackjack implements Jogo {
                         continue;
                 }
 
-                // Valida unicidade pelo método setPersonagem()
+                // verifica se ainda n foi usado 
                 valido = jogadorEscolhido.setPersonagem(id);
             }
 
@@ -101,7 +101,7 @@ public class Blackjack implements Jogo {
         System.out.println("ESTOUROU! " + jogador.getNomeJogador()
                 + " ultrapassou 21 pontos!");
 
-        // O jogador perde a rodada, mas o adversário ainda joga.
+        // j1 perde a rodada, mas o j2 ainda joga.
         jogador.setParou(true);
         
     } else if (jogador.verificarVitoriaPorVolume()) {
@@ -109,12 +109,12 @@ public class Blackjack implements Jogo {
                 + jogador.getNomeJogador()
                 + " atingiu o limite de cartas!");
 
-        // Vitória por volume encerra a rodada imediatamente.
+        // vit por vol acaba a rodada.
         rodadaEncerrada = true;
     }
 }
 
-    // Contabiliza pontos, define vencedor da rodada e exibe placar
+    // cont pontos, def vencedor da rodada e mostra placar
     public void pontuacao() {
         System.out.println("\n=== RESULTADO DA RODADA ===");
         Jogador j1 = jogadores.get(0);
