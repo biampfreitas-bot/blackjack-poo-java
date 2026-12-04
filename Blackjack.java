@@ -17,6 +17,9 @@ public class Blackjack implements Jogo {
 
     @Override
     public ArrayList<Jogador> iniciarJogo() {
+
+        Jogador.limparPersonagensEscolhidos();
+        
         System.out.println("==========================================");
         System.out.println("       BEM-VINDO AO BLACKJACK POO");
         System.out.println("==========================================");
@@ -67,7 +70,6 @@ public class Blackjack implements Jogo {
         return jogadores;
     }
 
-    Jogador.limparPersonagensEscolhidos();
 
     public void prepararNovaRodada() {
         this.rodadaEncerrada = false;
