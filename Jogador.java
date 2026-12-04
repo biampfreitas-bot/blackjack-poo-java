@@ -16,7 +16,7 @@ public abstract class Jogador {
     protected int estrategiaEscolhida;
     protected boolean parou;
 
-    // Controle das 3 regras extras
+    //contr 3 regras extras
     protected int penalidadePontos;
     protected int limiteCartasVolume;
     protected boolean apostaNoEscuro;
@@ -24,7 +24,7 @@ public abstract class Jogador {
     protected boolean usouHabilidade;
 
     
-    // Conjunto estático compartilhado para impedir personagens repetidos
+    // nn deixa repetir personag
     private static Set<Integer> personagensEscolhidos = new HashSet<>();
 
     public static void limparPersonagensEscolhidos() {
@@ -40,7 +40,7 @@ public abstract class Jogador {
         this.limiteCartasVolume = 5;
     }
 
-    // Lê um inteiro sem quebrar o programa se o usuário digitar letras
+    // le um int sem quebrar o programa se o usuário digitar letras (sugetstao IA)
     public static int lerInt(Scanner scanner) {
         while (true) {
             try {
@@ -52,7 +52,7 @@ public abstract class Jogador {
         }
     }
 
-    // Impede escolher um personagem já selecionado por outro jogador
+    // n deixa q um presonag ja escolhido  seja escplhido por outro j
     public boolean setPersonagem(int idPersonagem) {
         if (personagensEscolhidos.contains(idPersonagem)) {
             System.out.println("Esse personagem já foi escolhido por outro jogador! Escolha outro.");
@@ -122,7 +122,7 @@ public abstract class Jogador {
         mao.add(carta);
     }
 
-    // Soma as cartas aplicando a regra do Ás (11 ou 1)
+    // soma as cartas c a regra do Ás (11 ou 1)
     private int somarComAs(ArrayList<Carta> cartas) {
         int soma = 0;
         int ases = 0;
@@ -180,7 +180,7 @@ public abstract class Jogador {
     public boolean isApostaNoEscuro() { return apostaNoEscuro; }
     public void setApostaNoEscuro(boolean apostaNoEscuro) { this.apostaNoEscuro = apostaNoEscuro; }
 
-    // Métodos abstratos obrigatórios para cada personagem
+    // mets abstratos para cada personagem
     public abstract void modificaRegra(Baralho baralho, Scanner scanner);
     public abstract void contarHistoria();
 }
