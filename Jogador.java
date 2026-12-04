@@ -23,8 +23,13 @@ public abstract class Jogador {
     protected boolean usouDescarte;
     protected boolean usouHabilidade;
 
+    
     // Conjunto estático compartilhado para impedir personagens repetidos
     private static Set<Integer> personagensEscolhidos = new HashSet<>();
+
+    public static void limparPersonagensEscolhidos() {
+        personagensEscolhidos.clear();
+    }
 
     public Jogador(String nomePersonagem, int idade, String descricao) {
         this.nomePersonagem = nomePersonagem;
