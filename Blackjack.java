@@ -84,24 +84,31 @@ public class Blackjack implements Jogo {
         }
     }
 
-    @Override
+   @Override
     public void jogarTurno(Jogador jogador) {
-        if (jogador.isParou() || rodadaEncerrada) {
-            return;
-        }
-
-        jogador.pensarEstrategia(scanner);
-        jogador.aplicarEstrategia(baralho, scanner);
-
-        // Verifica condições imediatas após a jogada
-        if (jogador.calcularPontos() > 21) {
-            System.out.println("ESTOURADO! " + jogador.getNomeJogador() + " ultrapassou 21 pontos (" + jogador.calcularPontos() + ")!");
-            rodadaEncerrada = true;
-        } else if (jogador.verificarVitoriaPorVolume()) {
-            System.out.println("VITÓRIA POR VOLUME! " + jogador.getNomeJogador() + " atingiu o limite de cartas sem estourar!");
-            rodadaEncerrada = true;
-        }
+    if (jogador.isParou() || rodadaEncerrada) {
+        return;
     }
+
+    jogador.pensarEstrategia(scanner);
+    jogador.aplicarEstrategia(baralho, scanner);
+
+    if (jogador.calcularPontos() > 21) {
+        System.out.println("ESTOUROU! " + jogador.getNomeJogador()
+                + " ultrapassou 21 pontos!");
+
+        // O jogador perde a rodada, mas o adversário ainda joga.
+        jogador.parou = true;
+
+    } else if (jogador.verificarVitoriaPorVolume()) {
+        System.out.println("VITÓRIA POR VOLUME! "
+                + jogador.getNomeJogador()
+                + " atingiu o limite de cartas!");
+
+        // Vitória por volume encerra a rodada imediatamente.
+        rodadaEncerrada = true;
+    }
+}
 
     // Contabiliza pontos, define vencedor da rodada e exibe placar
     public void pontuacao() {
