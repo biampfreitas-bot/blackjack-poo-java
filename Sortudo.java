@@ -14,10 +14,16 @@ public final class Sortudo extends Jogador {
         System.out.println("   Regra modificada: Vence na 'Vitória por Volume' com apenas 4 cartas (em vez de 5).");
     }
 
-    @Override
+   @Override
     public void modificaRegra(Baralho baralho, Scanner scanner) {
-        this.limiteCartasVolume = 4;
-        System.out.println("Sorte de Félix ativa! Você precisa de apenas 4 cartas (<= 21 pts) para vencer automaticamente.");
-        System.out.println("Cartas atuais na mão: " + mao.size());
+    if (usouHabilidade) {
+        System.out.println("A habilidade de Félix já foi utilizada!");
+        return;
     }
+    usouHabilidade = true;
+
+    System.out.println("Sorte de Félix ativa!");
+    System.out.println("Seu limite especial é de 4 cartas.");
+    System.out.println("Cartas atuais na mão: " + mao.size());
+   }
 }
