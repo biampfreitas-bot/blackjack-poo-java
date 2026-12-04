@@ -13,7 +13,7 @@ public class Baralho {
         String[] nomes = {"Ás", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Valete", "Dama", "Rei"};
         int[] valores  = { 11,   2,   3,   4,   5,   6,   7,   8,   9,   10,     10,      10,     10};
 
-        // Adiciona os 4 naipes (52 cartas no total)
+        // 4 naipes (52 cartas no total)
         for (int naipe = 0; naipe < 4; naipe++) {
             for (int i = 0; i < nomes.length; i++) {
                 cartas.add(new Carta(nomes[i], valores[i]));
@@ -25,7 +25,7 @@ public class Baralho {
         if (cartas.isEmpty()) {
             reiniciar();
         }
-        // Usa o método estático obrigatório da interface Jogo para sortear uma carta
+        // método da interface Jogo para sortear uma carta
         int indiceSorteado = Jogo.criarNumeroAleatorio(cartas.size());
         return cartas.remove(indiceSorteado);
     }
