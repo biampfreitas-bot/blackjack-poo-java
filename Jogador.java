@@ -171,6 +171,7 @@ public abstract class Jogador {
     public int getVitorias() { return vitorias; }
     public void adicionarVitoria(int pontos) { this.vitorias += pontos; }
     public boolean isParou() { return parou; }
+    public void setParou(boolean parou) { this.parou = parou; }
     public boolean isApostaNoEscuro() { return apostaNoEscuro; }
     public void setApostaNoEscuro(boolean apostaNoEscuro) { this.apostaNoEscuro = apostaNoEscuro; }
 
