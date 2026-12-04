@@ -67,6 +67,8 @@ public class Blackjack implements Jogo {
         return jogadores;
     }
 
+    Jogador.limparPersonagensEscolhidos();
+
     public void prepararNovaRodada() {
         this.rodadaEncerrada = false;
         baralho.reiniciar();
