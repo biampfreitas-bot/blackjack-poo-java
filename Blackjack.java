@@ -17,11 +17,8 @@ public class Blackjack implements Jogo {
 
     @Override
     public ArrayList<Jogador> iniciarJogo() {
-
-        Jogador.limparPersonagensEscolhidos();
-        
         System.out.println("==========================================");
-        System.out.println("       BEM-VINDO AO BLACKJACK POO");
+        System.out.println("       BEM-VINDO AO BLACKJACK     ");
         System.out.println("==========================================");
         System.out.println("REGRAS DO JOGO:");
         System.out.println("- Some 21 pontos ou chegue o mais perto sem estourar.");
@@ -30,14 +27,16 @@ public class Blackjack implements Jogo {
         System.out.println("- Regra Extra 3 (Aposta no Escuro): oculte sua 2ª carta; se vencer, ganha 2 vitórias!");
         System.out.println("- Quem alcançar " + VITORIAS_PARA_GANHAR + " vitórias vence a partida!\n");
 
-        //3 personagens usando contarHistoria()
+        // mostra os 3 personagens usando contarHistoria()
         System.out.println("--- PERSONAGENS DISPONÍVEIS ---");
         new Ilusionista().contarHistoria();
         new Calculista().contarHistoria();
         new Sortudo().contarHistoria();
         System.out.println("-------------------------------\n");
 
-        // cadastro e escolha de personagens p 2 jgdrs
+        Jogador.limparPersonagensEscolhidos();
+
+        // cadartro e escolha de personagens
         for (int i = 1; i <= 2; i++) {
             System.out.print("Digite o nome do Jogador " + i + " (sem espaços): ");
             String nome = scanner.next();
@@ -50,15 +49,21 @@ public class Blackjack implements Jogo {
                 int id = scanner.nextInt();
 
                 switch (id) {
-                    case 1: jogadorEscolhido = new Ilusionista(); break;
-                    case 2: jogadorEscolhido = new Calculista(); break;
-                    case 3: jogadorEscolhido = new Sortudo(); break;
+                    case 1:
+                        jogadorEscolhido = new Ilusionista();
+                        break;
+                    case 2:
+                        jogadorEscolhido = new Calculista();
+                        break;
+                    case 3:
+                        jogadorEscolhido = new Sortudo();
+                        break;
                     default:
                         System.out.println("ID inválido! Digite 1, 2 ou 3.");
                         continue;
                 }
 
-                // verifica se ainda n foi usado 
+                // valida q nn se repitam
                 valido = jogadorEscolhido.setPersonagem(id);
             }
 
@@ -69,7 +74,6 @@ public class Blackjack implements Jogo {
 
         return jogadores;
     }
-
 
     public void prepararNovaRodada() {
         this.rodadaEncerrada = false;
@@ -88,33 +92,33 @@ public class Blackjack implements Jogo {
         }
     }
 
-   @Override
+    @Override
     public void jogarTurno(Jogador jogador) {
-    if (jogador.isParou() || rodadaEncerrada) {
-        return;
+        if (jogador.isParou() || rodadaEncerrada) {
+            return;
+        }
+
+        jogador.pensarEstrategia(scanner);
+        jogador.aplicarEstrategia(baralho, scanner);
+
+        if (jogador.calcularPontos() > 21) {
+            System.out.println("ESTOUROU! " + jogador.getNomeJogador()
+                    + " ultrapassou 21 pontos!");
+
+            // j1 perde a rodada, mas o j2 ainda joga.
+            jogador.parou = true;
+
+        } else if (jogador.verificarVitoriaPorVolume()) {
+            System.out.println("VITÓRIA POR VOLUME! "
+                    + jogador.getNomeJogador()
+                    + " atingiu o limite de cartas!");
+
+            // vit por vol acaba a rodada.
+            rodadaEncerrada = true;
+        }
     }
 
-    jogador.pensarEstrategia(scanner);
-    jogador.aplicarEstrategia(baralho, scanner);
-
-    if (jogador.calcularPontos() > 21) {
-        System.out.println("ESTOUROU! " + jogador.getNomeJogador()
-                + " ultrapassou 21 pontos!");
-
-        // j1 perde a rodada, mas o j2 ainda joga.
-        jogador.setParou(true);
-        
-    } else if (jogador.verificarVitoriaPorVolume()) {
-        System.out.println("VITÓRIA POR VOLUME! "
-                + jogador.getNomeJogador()
-                + " atingiu o limite de cartas!");
-
-        // vit por vol acaba a rodada.
-        rodadaEncerrada = true;
-    }
-}
-
-    // cont pontos, def vencedor da rodada e mostra placar
+    // cont pontos, define vencedor da rodada e mostra placar
     public void pontuacao() {
         System.out.println("\n=== RESULTADO DA RODADA ===");
         Jogador j1 = jogadores.get(0);
@@ -127,27 +131,20 @@ public class Blackjack implements Jogo {
 
         int pts1 = j1.calcularPontos();
         int pts2 = j2.calcularPontos();
-
         Jogador vencedorRodada = null;
 
         if (pts1 > 21 && pts2 > 21) {
             vencedorRodada = null;
-
         } else if (pts1 > 21) {
             vencedorRodada = j2;
-
         } else if (pts2 > 21) {
             vencedorRodada = j1;
-
         } else if (j1.verificarVitoriaPorVolume() && !j2.verificarVitoriaPorVolume()) {
             vencedorRodada = j1;
-
         } else if (j2.verificarVitoriaPorVolume() && !j1.verificarVitoriaPorVolume()) {
             vencedorRodada = j2;
-
         } else if (pts1 > pts2) {
             vencedorRodada = j1;
-
         } else if (pts2 > pts1) {
             vencedorRodada = j2;
         }
